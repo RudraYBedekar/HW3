@@ -25,7 +25,7 @@ const SurveyEdit = () => {
     likelihood_to_recommend: '',
   });
 
-  const likedMostOptions = ['students', 'location', 'campus', 'atmosphere', 'dorm rooms', 'sports'];git commit -m "Cleaned repo and removed node_modules"
+  const likedMostOptions = ['students', 'location', 'campus', 'atmosphere', 'dorm rooms', 'sports'];
 
   const interestedInOptions = ['friends', 'television', 'Internet', 'other'];
   const likelihoodOptions = ['Very Likely', 'Likely', 'Unlikely'];
