@@ -1,14 +1,13 @@
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    MYSQL_USER: str = "root"
-    MYSQL_PASSWORD: str = "Rudra%402001"   # encoded password
-    MYSQL_HOST: str = "localhost"
+    MYSQL_USER: str
+    MYSQL_PASSWORD: str
+    MYSQL_HOST: str
     MYSQL_PORT: int = 3306
-    MYSQL_DATABASE: str = "student_survey"
+    MYSQL_DATABASE: str
 
-    # Add this for CORS
-    CORS_ORIGINS: list[str] = ["http://localhost:3000"]
+    API_DEBUG: bool = False
 
     class Config:
         env_file = ".env"

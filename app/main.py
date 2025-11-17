@@ -1,18 +1,15 @@
-"""FastAPI main application."""
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.database import init_db
-from app.routers import surveys
+from app.routers.surveys import router as surveys_router  # CORRECT IMPORT
 
-# Create FastAPI app
 app = FastAPI(
     title="Student Survey API",
-    description="REST API for Student Survey Application",
     version="1.0.0"
 )
 
-# Configure CORS
+# CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
@@ -21,24 +18,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include routers
-app.include_router(surveys.router)
-
-
 @app.on_event("startup")
 def on_startup():
-    """Initialize database on startup."""
     init_db()
 
+# Your API routes
+app.include_router(surveys_router, prefix="/api")
 
 @app.get("/")
 def root():
-    """Root endpoint."""
     return {"message": "Student Survey API", "version": "1.0.0"}
 
-
 @app.get("/health")
-def health_check():
-    """Health check endpoint."""
+def health():
     return {"status": "healthy"}
-
